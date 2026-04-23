@@ -122,10 +122,5 @@ namespace Wave
             gameObject.SetActive(false);
         }
         
-        public void SetSpeed(float horizontal, float vertical)
-        {
-            _horizontalSpeed = horizontal;
-            _verticalSpeed   = vertical;
-        }
     }
 }
