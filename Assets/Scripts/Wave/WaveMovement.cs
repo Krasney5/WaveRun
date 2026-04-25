@@ -7,7 +7,7 @@ namespace Wave
     [RequireComponent(typeof(TrailRenderer))]
     public class WaveMovement : MonoBehaviour
     {
-    
+        [SerializeField] private GameObject _deadScreen;
         [Header("Movement")]
         [SerializeField] private float _horizontalSpeed;
         [SerializeField] private float _verticalSpeed;
@@ -97,18 +97,9 @@ namespace Wave
             );
 
             _rigidbody.velocity = _velocity;
-
-            RotateToMatchVelocity();
+            
         }
 
-  
-        private void RotateToMatchVelocity()
-        {
-            if (_velocity == Vector2.zero) return;
-
-            float angle = Mathf.Atan2(_velocity.y, _velocity.x) * Mathf.Rad2Deg;
-            transform.rotation = Quaternion.Euler(0f, 0f, angle - 45f);
-        }
         
         private bool IsObstacle(GameObject target)
         {
@@ -117,9 +108,8 @@ namespace Wave
 
         private void HandleDeath()
         {
-            // тута написать вызов экрана смерти и да мне лень писать отдельный скрипт
-            
             gameObject.SetActive(false);
+            _deadScreen.SetActive(true);
         }
         
     }
